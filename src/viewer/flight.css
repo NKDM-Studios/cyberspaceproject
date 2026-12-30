@@ -1,0 +1,76 @@
+/* Passenger seat: the invitation options and the flight panel. */
+.flight-option {
+  display: grid;
+  gap: 0.45rem;
+  margin-block: 1rem;
+}
+.flight-option p,
+#flight-pair p {
+  margin: 0;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+#flight-pair {
+  position: fixed;
+  inset-block-start: calc(env(safe-area-inset-top, 0px) + 4.5rem);
+  inset-inline-end: max(1rem, env(safe-area-inset-right, 0px));
+  z-index: 96;
+  display: grid;
+  gap: 0.7rem;
+  max-block-size: calc(100dvh - 10rem);
+  overflow: auto;
+  width: min(24rem, 100vw - 2rem);
+  padding: 1rem;
+  box-sizing: border-box;
+  pointer-events: auto;
+}
+#flight-pair header,
+#flight-pair .flight-line {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  justify-content: space-between;
+}
+#flight-pair [hidden],
+#flight-pair div:empty {
+  display: none;
+}
+#flight-pair input {
+  min-width: 0;
+  width: 100%;
+  padding: 0.55rem;
+  border-radius: 0.5rem;
+  font: inherit;
+  color: inherit;
+  background: rgba(15, 35, 52, 0.28);
+  border: 1px solid currentColor;
+}
+#flight-pair button {
+  flex: none;
+  white-space: normal;
+  max-width: 60%;
+  overflow-wrap: anywhere;
+}
+#flight-pair p + * {
+  margin-block-start: 0.7rem;
+}
+body.aboard #view {
+  pointer-events: none;
+}
+body.boarding #site {
+  display: none !important;
+}
+body.aboard :is(#go, #bar, #card, #menu, #help, #visit, #keys, #join, #network) {
+  display: none !important;
+}
+body.aboard #flight-pair {
+  inset-block-start: max(1rem, env(safe-area-inset-top, 0px));
+}
+@media (max-height: 500px) {
+  #flight-pair,
+  body.aboard #flight-pair {
+    inset-block-start: 0.5rem;
+    max-block-size: calc(100dvh - 1rem);
+    padding: 0.6rem;
+  }
+}

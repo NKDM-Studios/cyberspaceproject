@@ -1,0 +1,14 @@
+data/
+_temp/
+node_modules/
+.env
+.env.*
+*.log
+*.pem
+*.pk8
+*.key
+*.token
+.n0-*
+cyberspace-data/
+*.csp
+*.cspmove

@@ -1,0 +1,144 @@
+/* Publishing preview dialog and roster panel of a presence. */
+body:has(#public-preview[open]) :is(#first, #studio) {
+  visibility: hidden;
+}
+#public-preview {
+  position: fixed;
+  margin: 0;
+  inset: 50% max(24px, calc(50vw - 560px)) auto auto;
+  translate: 0 -50%;
+  width: 372px;
+  max-height: 90dvh;
+  overflow: auto;
+  padding: 24px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+@media (min-width: 760px) {
+  #first,
+  #public-preview {
+    right: max(20px, calc(50vw - 620px));
+    left: auto;
+  }
+  [dir='rtl'] #first,
+  [dir='rtl'] #public-preview {
+    left: max(20px, calc(50vw - 620px));
+    right: auto;
+  }
+}
+#first .main {
+  background: var(--mark);
+  color: rgb(var(--p));
+  border-color: var(--mark);
+}
+#public-preview[open] {
+  display: grid;
+  gap: 13px;
+}
+#public-preview::backdrop {
+  background: transparent;
+}
+#public-preview small {
+  color: var(--mark);
+  letter-spacing: 0.04em;
+}
+#public-preview h2 {
+  font-size: 23px;
+}
+#public-preview p {
+  font-size: 15px;
+  line-height: 1.55;
+}
+#public-preview button {
+  min-height: 44px;
+  height: auto;
+  white-space: normal;
+}
+#public-preview .main {
+  background: var(--mark);
+  color: rgb(var(--p));
+  border-color: var(--mark);
+}
+#public-preview summary {
+  cursor: pointer;
+  color: var(--mark);
+  padding-block: 7px;
+}
+#public-preview pre {
+  white-space: pre-wrap;
+  max-height: 24dvh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+@media (max-width: 759px) {
+  #public-preview {
+    inset: auto 8px 8px 8px;
+    translate: none;
+    width: auto;
+    padding: 18px;
+    max-height: 55dvh;
+  }
+}
+#roster {
+  padding-block: 8px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+#roster summary {
+  cursor: pointer;
+  padding-block: 10px;
+  font-size: 17px;
+}
+#roster details {
+  border-block: 1px solid currentColor;
+  padding-block: 4px;
+}
+#roster small,
+#roster bdi {
+  display: block;
+  line-height: 1.45;
+}
+#roster small {
+  opacity: 0.9;
+  font-size: 14px;
+}
+#roster strong {
+  display: block;
+  font-size: 17px;
+  padding-block: 10px;
+}
+#roster fieldset {
+  margin: 8px 0;
+  border: 0;
+  border-inline-start: 1px solid;
+  padding: 0 12px;
+  min-inline-size: 0;
+}
+#roster label {
+  display: grid;
+  gap: 4px;
+  margin-block: 8px;
+  font-size: 15px;
+}
+#roster :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 6px;
+  background: var(--panel, #0b2233);
+  color: var(--ink, #ecfaff);
+  border: 1px solid currentColor;
+  font: inherit;
+}
+#roster button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-height: 44px;
+}
+#roster section:not(:empty) {
+  padding: 8px 12px;
+  border: 1px solid;
+}

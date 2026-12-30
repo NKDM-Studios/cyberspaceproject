@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="de">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cyberspace · Lichtkörper</title>
+  <link rel="icon" href="data:," />
+  <style>
+    body {
+      margin: 0;
+      color: #d4f8ff;
+      background:
+        linear-gradient(
+          90deg,
+          transparent 71%,
+          #1d91b016 78%,
+          #2eabc64d 82.4%,
+          #b4fdff7a 82.5%,
+          #2eabc64d 82.6%,
+          transparent 93%
+        ),
+        radial-gradient(ellipse at 63% 10%, #134f68, #051c33 57%, #010817);
+      font:
+        15px 'Segoe UI',
+        sans-serif;
+    }
+    canvas {
+      display: block;
+      width: 100vw;
+      height: 100dvh;
+    }
+    header,
+    footer {
+      position: fixed;
+      inset: auto 0 0;
+      padding: 16px 3vw;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    header {
+      inset: 0 0 auto;
+    }
+    b {
+      margin-right: auto;
+      letter-spacing: 0.13em;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    button {
+      color: inherit;
+      font: inherit;
+      background: #051a2dcc;
+      border: 1px solid #347a90;
+      padding: 7px 15px;
+      cursor: pointer;
+    }
+    button:hover,
+    button[aria-pressed='true'] {
+      background: #205175;
+      border-color: #76cfec;
+    }
+    output {
+      color: #afe4f2;
+      font-variant-numeric: tabular-nums;
+    }
+    #name {
+      position: fixed;
+      left: 40%;
+      top: 19%;
+      transform: translate(-50%, -50%);
+      padding: 7px 16px;
+      letter-spacing: 0.08em;
+      background: #031524de;
+      border-bottom: 1px solid #55bbd4;
+    }
+  </style>
+  <body>
+    <canvas aria-label="Beispiel für einen persönlichen Lichtkörper"></canvas>
+    <header>
+      <b>CYBERSPACE　/　BEISPIEL</b>
+      <button id="near">Nah</button>
+      <button id="back">Rückansicht</button>
+      <button id="many">500 Modelle</button>
+      <button id="off">Beispiel aus</button>
+    </header>
+    <div id="name" dir="auto" hidden></div>
+    <footer><output id="meter"></output></footer>
+    <script type="module" src="/tools/light.js"></script>
+  </body>
+</html>

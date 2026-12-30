@@ -1,0 +1,84 @@
+/* The personal section of the program page and its dialog. */
+#personal {
+  border-block: 1px solid var(--faint);
+  padding-block: 16px;
+}
+#personal h2 {
+  font-size: 1.04rem;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+#personal p {
+  margin-block: 8px;
+  overflow-wrap: anywhere;
+}
+#personal [role='status'] {
+  color: var(--mark);
+}
+#personal .location {
+  padding-block: 8px;
+  color: var(--mark);
+  font-size: 0.96em;
+}
+#personal .location bdi {
+  display: block;
+  font-family: ui-monospace, monospace;
+}
+#personal button {
+  margin-block: 2px;
+}
+#personal .personal-remove {
+  border-color: var(--mark-dim);
+}
+.program .personal-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.program .personal-choice input {
+  display: inline;
+  min-width: 19px;
+  width: 19px;
+  height: 19px;
+  min-height: 0;
+  flex: 0 0 auto;
+  margin: 0;
+}
+.program.personal-dialog {
+  width: min(94vw, 440px);
+  max-height: 90dvh;
+  overflow-y: auto;
+  text-align: start;
+  line-height: 1.5;
+}
+.personal-dialog bdi {
+  display: block;
+  padding: 9px;
+  background: var(--deep);
+  border-radius: 6px;
+}
+.personal-dialog h2 {
+  font-size: 1.15rem;
+}
+.personal-dialog label {
+  display: block;
+}
+.personal-dialog button {
+  min-height: 44px;
+}
+.personal-dialog .main {
+  background: var(--mark);
+  color: rgb(var(--p));
+  border-color: var(--mark);
+}
+.personal-dialog .main:disabled {
+  opacity: 0.45;
+}
+.program details a {
+  display: inline-block;
+  padding-block: 10px;
+  margin-inline-end: 18px;
+  color: var(--mark);
+}

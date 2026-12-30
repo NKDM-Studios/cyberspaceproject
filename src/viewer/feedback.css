@@ -1,0 +1,97 @@
+/* Feedback form inside the program panel. */
+.program .feedback {
+  border-top: 1px solid var(--faint);
+  padding-top: 12px;
+}
+.program .feedback [hidden] {
+  display: none !important;
+}
+.feedback form {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+  margin-top: 0.9rem;
+}
+.feedback form > *,
+.feedback label {
+  min-width: 0;
+  max-width: 100%;
+}
+.feedback label {
+  display: grid;
+  gap: 0.35rem;
+}
+.feedback form :is(select, input, textarea) {
+  font: inherit;
+  margin: 0;
+  width: 100%;
+}
+.feedback form textarea {
+  resize: vertical;
+  min-height: 7em;
+  max-height: 40vh;
+  padding: 0.6rem;
+  line-height: 1.4;
+}
+.feedback :is(p, figure) {
+  margin: 0;
+}
+.feedback p,
+.feedback small,
+.feedback figcaption {
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+.feedback bdi {
+  color: var(--ink);
+}
+.feedback figure img {
+  width: 100%;
+  max-height: 35vh;
+  object-fit: contain;
+  margin-block: 8px;
+  border: 1px solid var(--faint);
+  border-radius: 6px;
+  background: var(--deep);
+}
+.feedback form > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.program .feedback button {
+  max-width: 100%;
+  margin-inline: 0;
+  white-space: normal;
+}
+.feedback form [role='status'] {
+  color: var(--ink);
+}
+.feedback form [role='status']:empty {
+  display: none;
+}
+.feedback .feedback-box {
+  margin-top: 0.9rem;
+  display: grid;
+  gap: 0.65rem;
+  min-width: 0;
+}
+.feedback .feedback-box pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  margin: 0;
+  font: inherit;
+}
+.feedback .feedback-box label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.feedback .feedback-box input[type='checkbox'] {
+  width: auto;
+  margin-block: 0.2em;
+}
+.feedback [role='status']:empty {
+  display: none;
+}

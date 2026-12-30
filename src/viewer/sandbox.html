@@ -1,0 +1,47 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Sandbox</title>
+<script>
+  // The locked frame for code written by the owner's AI. The server sends this page with its own
+  // policy: a separate origin, no network and no storage. The page passes the job to a worker and
+  // terminates the worker when the time limit is reached.
+  let worker = null,
+    timer = 0
+  const stop = () => {
+    clearTimeout(timer)
+    worker?.terminate()
+    worker = null
+  }
+  addEventListener('message', (e) => {
+    if (e.source !== parent) return
+    const { program, order, seconds } = e.data,
+      back = (m) => {
+        if (m.type !== 'ready') stop()
+        parent.postMessage(m, '*')
+      }
+    stop()
+    const url = URL.createObjectURL(new Blob([program], { type: 'text/javascript' }))
+    worker = new Worker(url)
+    worker.onmessage = (m) => {
+      if (m.data.type === 'ready') {
+        URL.revokeObjectURL(url)
+        worker.postMessage(order)
+      } else back(m.data)
+    }
+    worker.onerror = (m) => {
+      m.preventDefault()
+      back({ type: 'error', message: m.message || 'Der Code ließ sich nicht starten', line: 0, notes: [] })
+    }
+    timer = setTimeout(
+      () =>
+        back({
+          type: 'error',
+          message: `Nach ${seconds} Sekunden abgebrochen. Weniger Teile oder weniger Schleifen`,
+          line: 0,
+          notes: [],
+        }),
+      seconds * 1000,
+    )
+  })
+  parent.postMessage({ type: 'open' }, '*')
+</script>

@@ -1,0 +1,10 @@
+_temp/
+data/
+exports/
+node_modules/
+**/vendor/
+**/licences/
+src/viewer/words/
+src/viewer/geo/*.json
+web/places.json
+*.md

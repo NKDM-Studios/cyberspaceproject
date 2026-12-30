@@ -1,0 +1,39 @@
+/* Hides scrollbars in all panels and themes; loaded last by index.html. A scrollable list fades
+   at its lower edge until its end is reached. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--ink) 8%, transparent) transparent;
+}
+
+@property --more {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes more {
+  0%,
+  92% {
+    --more: 52px;
+  }
+  100% {
+    --more: 0px;
+  }
+}
+
+@supports (animation-timeline: scroll(self)) {
+  #studio .body,
+  #settings .page,
+  #settings .rows,
+  #talk .talk-scroll,
+  #log ol,
+  #holo .holo-body,
+  #directory ul,
+  #card,
+  .ai pre,
+  #source pre {
+    scrollbar-width: none;
+    mask-image: linear-gradient(#000 calc(100% - var(--more)), transparent);
+    animation: more linear both !important;
+    animation-timeline: scroll(self) !important;
+  }
+}

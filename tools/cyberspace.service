@@ -1,0 +1,13 @@
+[Unit]
+Description=Cyberspace Project
+
+[Service]
+Type=simple
+ExecStart="%h/cyberspace-linux-x64/cyberspace" --name "Cyberspace"
+Restart=on-failure
+RestartSec=15
+NoNewPrivileges=yes
+UMask=0077
+
+[Install]
+WantedBy=default.target

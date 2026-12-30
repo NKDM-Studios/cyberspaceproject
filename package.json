@@ -1,0 +1,13 @@
+{
+  "name": "cyberspaceproject",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "start": "node src/node/serve.mjs --open",
+    "test": "node tools/check-code.mjs && node tools/test-code.mjs && node tools/test-withdrawal.mjs && node tools/test-point-history.mjs && node tools/test-remember.mjs && node tools/test-lang.mjs && node tools/test-words.mjs && node tools/test-voyage.mjs && node tools/test-xr-boards.mjs && node tools/test-talk-rules.mjs && node tools/test-program.mjs && node tools/test-hostile.mjs && node src/node/net/test.mjs"
+  }
+}

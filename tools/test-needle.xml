@@ -1,0 +1,19 @@
+<avatar name="Blaunord">
+  <group turn="9 -12 -16">
+    <group turn="18 0 0">
+      <ring r=".72" width=".016" arc="130" turn="0 0 -65" material="light" color="#62baff"/>
+      <ring r=".72" width=".016" arc="130" turn="0 0 115" material="light" color="#389bfa"/>
+      <shape points=".62 0 .71 .034 .83 0 .71 -.034" depth=".032" at="0 0 -.016" material="metal" color="#83bcf7"/>
+      <shape points="-.62 0 -.71 -.034 -.83 0 -.71 .034" depth=".032" at="0 0 -.016" material="metal" color="#83bcf7"/>
+    </group>
+    <group at="0 0 -.04">
+      <shape points="0 1.12 -.135 0 0 0" depth=".08" material="light" color="#54c2ff"/>
+      <shape points="0 1.12 0 0 .135 0" depth=".08" material="metal" color="#247ae0"/>
+      <shape points="0 -.91 0 0 -.135 0" depth=".08" material="metal" color="#153f97"/>
+      <shape points="0 -.91 .135 0 0 0" depth=".08" material="metal" color="#358ce9"/>
+    </group>
+    <ball r=".112" material="metal" color="#102e56"/>
+    <ball r=".055" at="0 0 .097" material="light" color="#a8e6ff"/>
+    <ball r=".055" at="0 0 -.097" material="light" color="#a8e6ff"/>
+  </group>
+</avatar>

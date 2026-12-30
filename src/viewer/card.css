@@ -1,0 +1,138 @@
+/* The card of a place and the address bar in the style of the ring: blue glass, a thin title, fine lines of
+   light. Colours follow the theme; warm light stays reserved for presence. Rules: docs/LOOK.md. */
+#card {
+  --edge: rgb(var(--i) / 0.16);
+  width: 304px;
+  padding: 18px 18px 16px;
+  gap: 7px;
+  border-radius: 14px;
+  border-color: var(--edge);
+  background: rgb(var(--p) / 0.93);
+}
+:root:not(.day) :is(#card, body > #go, body > #go > #hints) {
+  --i: 226 242 250;
+  --p: 8 27 44;
+  --edge: rgb(150 214 240 / 0.24);
+  --mark: #a9dcf2;
+  background:
+    radial-gradient(120% 90px at 30% 0, rgb(120 200 236 / 0.16), transparent),
+    linear-gradient(168deg, rgb(16 48 74 / 0.9), rgb(6 22 38 / 0.94) 62%);
+  box-shadow:
+    inset 0 1px rgb(190 234 252 / 0.2),
+    0 18px 50px rgb(1 8 18 / 0.55);
+}
+body > #go {
+  --edge: rgb(var(--i) / 0.16);
+  border-radius: 14px;
+  border-color: var(--edge);
+}
+body > #go > #hints {
+  border-radius: 14px;
+  border-color: var(--edge);
+}
+/* The address stands on a line of light that runs out to both sides. */
+body > #go > input {
+  font-weight: 350;
+  letter-spacing: 0.025em;
+  background: linear-gradient(90deg, transparent, rgb(var(--i) / 0.5), transparent) 50%
+    calc(100% - 4px) / 64% 1px no-repeat;
+}
+/* While typing the whole bar lights up instead of a box within it. */
+body > #go:focus-within {
+  border-color: rgb(var(--i) / 0.6);
+}
+body > #go > input:focus-visible {
+  outline: 0 !important;
+}
+body > #go:has(> input:focus-visible) {
+  outline: 1px solid rgb(var(--i) / 0.6);
+}
+body > #go > input:focus {
+  background-image: linear-gradient(90deg, transparent, var(--ink) 30% 70%, transparent);
+}
+body > #go > button {
+  border-radius: 10px;
+}
+body > #go > button:hover {
+  background: rgb(var(--i) / 0.1);
+}
+#card header {
+  align-items: center;
+  padding-bottom: 11px;
+  margin-bottom: 4px;
+  /* The line under the title: a point of light that runs out. */
+  background:
+    radial-gradient(circle at 3px 50%, var(--ink) 0 1.6px, transparent 2.3px) 0 100% / 100% 7px
+      no-repeat,
+    linear-gradient(90deg, rgb(var(--i) / 0.62), rgb(var(--i) / 0.12) 62%, transparent) 0
+      calc(100% - 3px) / 100% 1px no-repeat;
+}
+[dir='rtl'] #card header {
+  background:
+    radial-gradient(circle at calc(100% - 3px) 50%, var(--ink) 0 1.6px, transparent 2.3px) 0 100% /
+      100% 7px no-repeat,
+    linear-gradient(270deg, rgb(var(--i) / 0.62), rgb(var(--i) / 0.12) 62%, transparent) 0
+      calc(100% - 3px) / 100% 1px no-repeat;
+}
+#card header h2 {
+  padding-top: 0;
+  font-weight: 300;
+  font-size: 25px;
+  line-height: 1.15;
+}
+#card .x {
+  margin: -4px -8px -4px 0;
+  color: var(--soft);
+}
+#card .x:hover {
+  color: var(--ink);
+}
+#card .row {
+  border-radius: 0;
+  border-bottom: 1px solid rgb(var(--i) / 0.09);
+}
+#card .row:hover {
+  background: linear-gradient(90deg, rgb(var(--i) / 0.1), transparent);
+}
+#card footer {
+  gap: 8px;
+  margin-top: 10px;
+}
+#card footer button {
+  padding-inline: 8px;
+  border-radius: 9px;
+}
+#card footer button:not(.main) {
+  border-color: var(--edge);
+  background: rgb(var(--i) / 0.04);
+}
+#card footer button:not(.main):hover {
+  border-color: rgb(var(--i) / 0.42);
+  background: rgb(var(--i) / 0.1);
+}
+/* The way in gets a row of its own. */
+#card footer .main {
+  flex: 1 0 100%;
+  background: #f3eee4;
+  color: #10202c;
+}
+#card footer .main:hover {
+  background: #fff;
+}
+.day #card footer .main {
+  background: rgb(var(--i));
+  color: #fff;
+}
+@media (max-width: 760px) {
+  #card {
+    width: auto;
+    padding: 14px;
+  }
+  #card header h2 {
+    font-size: 22px;
+  }
+}
+/* Above the shade behind the ring, which would grey the left half of the card. */
+body.ring:not(.designing, .setting) #card {
+  z-index: 1;
+}

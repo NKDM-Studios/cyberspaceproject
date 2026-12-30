@@ -1,0 +1,111 @@
+/* Messages: one line at the lower edge, never over the center. The list opens above its button. */
+#say {
+  position: fixed;
+  z-index: 7;
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  left: 50%;
+  translate: -50% 0;
+  width: max-content;
+  max-width: min(640px, calc(100vw - 420px));
+  padding: 8px 16px;
+  border: 1px solid rgb(var(--i) / 0.22);
+  border-radius: 10px;
+  background: rgb(var(--p) / 0.92);
+  color: var(--ink);
+  font-size: 15px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+#say.on {
+  opacity: 1;
+  pointer-events: auto;
+  cursor: pointer;
+}
+body:has(#say.on) #help {
+  opacity: 0;
+}
+body:not(.ring):not(.setting) #say {
+  bottom: calc(84px + env(safe-area-inset-bottom));
+}
+#log-button.unread::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--warm);
+  box-shadow: 0 0 10px #ff8a3c;
+}
+#log {
+  position: fixed;
+  z-index: 5;
+  inset-inline-end: 22px;
+  bottom: calc(96px + env(safe-area-inset-bottom));
+  width: min(420px, calc(100vw - 28px));
+  max-height: min(460px, 60dvh);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border-radius: 14px;
+}
+#log[hidden],
+:is(.setting, .designing, .starting, .riding, .holo-open) #log {
+  display: none;
+}
+#log header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#log h2 {
+  font:
+    300 22px/1.2 'Segoe UI Variable Display',
+    'Segoe UI',
+    system-ui,
+    sans-serif;
+}
+#log ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#log li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  padding: 7px 0;
+  border-top: 1px solid var(--faint);
+  overflow-wrap: anywhere;
+}
+#log :is(time, small) {
+  color: var(--soft);
+  font-size: 13px;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+#log > .line {
+  align-self: flex-start;
+  flex: none;
+}
+@media (max-width: 1240px) {
+  #log {
+    bottom: calc(160px + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 759px) {
+  #say {
+    max-width: calc(100vw - 28px);
+  }
+  #log {
+    inset-inline: 14px;
+    width: auto;
+  }
+}

@@ -1,0 +1,769 @@
+/* Settings: an orbit on the left and the selected section beside it, over the live scene. */
+@property --a {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+@property --turn {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+#settings {
+  --R: clamp(330px, 60vh, 600px);
+  --cx: calc(var(--R) * -0.6);
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 0.3s,
+    --turn 0.55s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+#settings.on {
+  opacity: 1;
+}
+#settings::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgb(var(--b) / 0.96) 0,
+    rgb(var(--b) / 0.93) 46%,
+    rgb(var(--b) / 0.48) 68%,
+    transparent 88%
+  );
+}
+#settings nav {
+  position: absolute;
+  left: var(--cx);
+  top: 50%;
+  width: 0;
+  height: 0;
+  translate: calc(var(--mx, 0) * -14px) calc(var(--my, 0) * -14px);
+  pointer-events: auto;
+}
+#settings nav > i {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+#settings .path {
+  inset: calc(var(--R) * -1);
+  border: 1px solid rgb(var(--i) / 0.24);
+  mask: conic-gradient(from 0deg, transparent 5%, #000 20% 30%, transparent 45%);
+}
+#settings .dial {
+  inset: calc(var(--R) * -1 + 26px);
+  background: repeating-conic-gradient(rgb(var(--i) / 0.55) 0 0.1deg, transparent 0.13deg 1.72deg);
+  mask:
+    radial-gradient(closest-side, transparent calc(100% - 9px), #000 calc(100% - 8px)),
+    conic-gradient(from 0deg, transparent 8%, #000 22% 28%, transparent 42%);
+  mask-composite: intersect;
+  rotate: calc(var(--turn) * -8.6deg);
+}
+#settings .halo {
+  inset: calc(var(--R) * -1 - 90px);
+  background: radial-gradient(closest-side, transparent 72%, #ffb7651f 88%, transparent);
+  mask: conic-gradient(from 0deg, transparent 12%, #000 25%, transparent 38%);
+}
+#settings nav button {
+  position: absolute;
+  left: -22px;
+  top: -22px;
+  height: 44px;
+  min-height: 0;
+  padding: 0 16px 0 44px;
+  display: flex;
+  align-items: center;
+  color: var(--ink);
+  font-size: 16px;
+  transform-origin: 22px 22px;
+  transform: rotate(var(--a)) translateX(var(--R)) rotate(calc(var(--a) * -1));
+  transition:
+    --a 0.55s cubic-bezier(0.3, 0.9, 0.3, 1),
+    opacity 0.4s,
+    color 0.3s;
+}
+#settings nav button:hover {
+  background: none;
+  color: var(--ink);
+}
+#settings nav button i {
+  position: absolute;
+  left: 15px;
+  top: 15px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--ink) 0 2.5px, var(--hole) 3.3px);
+  border: 1px solid rgb(var(--i) / 0.4);
+  transition: 0.35s;
+}
+#settings nav button:hover i {
+  border-color: var(--ink);
+}
+#settings nav [aria-selected='true'] {
+  color: var(--ink);
+}
+#settings nav [aria-selected='true'] i {
+  left: 9px;
+  top: 9px;
+  width: 26px;
+  height: 26px;
+  background: radial-gradient(circle, #fff1dd 0 3.5px, #ff8a3c 6px, var(--hole) 7px);
+  border-color: var(--warm);
+  box-shadow:
+    0 0 0 5px #ffb7651c,
+    0 0 26px 2px #ff8a3c70;
+}
+#settings nav [aria-selected='true'] span {
+  visibility: hidden;
+}
+
+#settings .page {
+  position: absolute;
+  left: calc(var(--cx) + var(--R) + 116px);
+  top: 50%;
+  translate: 0 -50%;
+  width: min(520px, calc(100vw - var(--R) * 0.4 - 150px));
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  pointer-events: auto;
+  padding: 8px 12px 8px 2px;
+  transition: width 0.35s;
+}
+#settings.wide .page {
+  width: min(860px, calc(100vw - var(--R) * 0.4 - 140px));
+}
+#settings::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgb(var(--b) / 0.88) 66%, transparent 96%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+#settings.wide::after {
+  opacity: 1;
+}
+#settings header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 132px;
+}
+#settings header > div {
+  flex: 1;
+  min-width: 0;
+}
+#settings h1 {
+  font:
+    250 46px/1.05 'Segoe UI Variable Display',
+    'Segoe UI',
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+#settings .lead {
+  color: var(--soft);
+  margin-top: 8px;
+  max-width: 60ch;
+  text-wrap: pretty;
+}
+#settings.wide header {
+  min-height: 96px;
+}
+#settings canvas {
+  width: 132px;
+  height: 132px;
+  flex: none;
+}
+#settings .rows {
+  display: grid;
+  gap: 4px;
+  margin: 14px 0 18px;
+}
+#settings .rows > .program {
+  padding: 4px 0;
+  background: none;
+  border-radius: 0;
+}
+#settings .sheets {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 1px solid rgb(var(--i) / 0.19);
+}
+#settings:not(.sheeted) .sheets,
+#settings .lead[hidden] {
+  display: none;
+}
+#settings.sheeted header {
+  min-height: 74px;
+}
+#settings.sheeted .page {
+  width: min(600px, calc(100vw - var(--R) * 0.4 - 150px));
+}
+/* The tab already shows this heading. */
+#settings .program > h2:first-child,
+#settings .program > div:first-child > h2:first-child,
+#settings #roster > summary {
+  display: none;
+}
+#settings .program > label {
+  display: block;
+}
+#settings .program.figure {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 8px 22px;
+  align-items: center;
+}
+#settings .program.figure > * {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+#settings .program.figure > canvas {
+  grid-area: 1 / 1 / span 4;
+  width: 190px;
+  height: auto;
+}
+#settings .program.figure > :is(label, #avatar-colors) {
+  grid-column: 2;
+}
+#settings .program.figure > button {
+  justify-self: start;
+}
+/* The browser sets its own text on a file field, so the label serves as the button. */
+label:has(> #avatar-file) {
+  position: relative;
+  padding: 11px 14px;
+  border: 1px solid rgb(var(--i) / 0.2);
+  border-radius: 8px;
+  cursor: pointer;
+}
+label:has(> #avatar-file):is(:hover, :focus-within) {
+  border-color: var(--warm);
+}
+#settings #avatar-file {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+#settings .sheets button {
+  min-height: 42px;
+  padding: 0 12px;
+  border-radius: 0;
+  color: var(--soft);
+  position: relative;
+}
+#settings .sheets button:first-child {
+  padding-inline-start: 2px;
+}
+#settings .sheets button:hover {
+  background: none;
+  color: var(--ink);
+}
+#settings .sheets [aria-selected='true'] {
+  color: var(--ink);
+  background: radial-gradient(ellipse 60% 90% at 50% 100%, #ff8a3c33, transparent) !important;
+}
+#settings .sheets [aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  inset: auto 8% -1.5px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--warm), transparent);
+}
+#settings footer {
+  display: flex;
+  gap: 8px;
+}
+#settings footer button {
+  min-height: 40px;
+  padding: 0 18px;
+}
+#settings .enter {
+  animation: arrive 0.45s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateX(-22px);
+  }
+}
+
+.range {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  padding: 9px 0 3px;
+  cursor: pointer;
+}
+.range output {
+  font:
+    300 20px/1 'Segoe UI Variable Display',
+    'Segoe UI',
+    system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.range input {
+  grid-column: 1 / -1;
+  appearance: none;
+  width: 100%;
+  height: 34px;
+  margin: 0;
+  cursor: pointer;
+  background:
+    linear-gradient(var(--ink), var(--ink)) calc(9px + (100% - 18px) * var(--first)) 24px / 1.5px
+      6px no-repeat,
+    linear-gradient(
+        90deg,
+        #ff6a1f,
+        var(--warm) calc(9px + (100% - 18px) * var(--p)),
+        rgb(var(--i) / 0.19) 0
+      )
+      0 16px / 100% 2px no-repeat,
+    repeating-linear-gradient(
+        90deg,
+        rgb(var(--i) / 0.18) 0 1px,
+        transparent 1px calc((100% - 19px) / 40)
+      )
+      9px 24px / calc(100% - 18px) 3px no-repeat;
+}
+.range input::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid var(--knob);
+  background: radial-gradient(circle, var(--knob) 0 2.5px, var(--hole) 3.4px);
+  box-shadow: 0 0 16px 1px #ff8a3c80;
+  transition: scale 0.15s;
+}
+.range input::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1.5px solid var(--knob);
+  background: radial-gradient(circle, var(--knob) 0 2.5px, var(--hole) 3.4px);
+  box-shadow: 0 0 16px 1px #ff8a3c80;
+}
+.range input:active::-webkit-slider-thumb {
+  scale: 1.35;
+}
+.range input:focus-visible {
+  outline-offset: 0;
+  border-radius: 6px;
+}
+
+.flip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 50px;
+  padding: 0;
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+  border-radius: 0;
+}
+.flip:hover,
+.slot:hover,
+.action .name:hover {
+  background: none;
+}
+.flip i {
+  position: relative;
+  flex: none;
+  width: 52px;
+  height: 2px;
+  margin: 0 9px;
+  background: rgb(var(--i) / 0.19);
+  transition: 0.3s;
+}
+.flip i::after {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: -9px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid rgb(var(--i) / 0.5);
+  background: var(--hole);
+  transition: 0.3s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+.flip[aria-checked='true'] i {
+  background: linear-gradient(90deg, #ff6a1f, var(--warm));
+}
+.flip[aria-checked='true'] i::after {
+  left: 41px;
+  border-color: var(--knob);
+  background: radial-gradient(circle, #fff1dd 0 3px, #ff8a3c 5px, var(--hole) 6px);
+  box-shadow: 0 0 18px 1px #ff8a3c80;
+}
+
+.choose {
+  padding: 11px 0 8px;
+  display: grid;
+  gap: 4px;
+}
+.pick {
+  display: flex;
+  border-bottom: 1px solid rgb(var(--i) / 0.19);
+}
+.pick button {
+  flex: 1;
+  min-height: 42px;
+  padding: 0 4px;
+  border-radius: 0;
+  color: var(--soft);
+  position: relative;
+}
+.pick button:hover {
+  background: none;
+  color: var(--ink);
+}
+.pick [aria-pressed='true'] {
+  color: var(--ink);
+  background: radial-gradient(ellipse 60% 90% at 50% 100%, #ff8a3c33, transparent) !important;
+}
+.pick [aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -1.5px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--warm), transparent);
+}
+.devices {
+  padding: 4px 0 6px;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0 26px;
+}
+.action {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border-bottom: 1px solid var(--faint);
+  transition: border-color 0.2s;
+}
+.action.lit,
+.action.listening {
+  border-color: var(--warm);
+}
+.action .name {
+  flex: 1;
+  min-width: 0;
+  min-height: 38px;
+  padding: 0;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.slot {
+  min-height: 28px;
+  min-width: 30px;
+  padding: 0 7px;
+  border: 1px solid rgb(var(--i) / 0.2);
+  border-radius: 6px;
+  font-size: 12.5px;
+}
+.slot:hover {
+  border-color: var(--ink);
+}
+.slot:last-child:not(:hover, .open, :focus-visible):is([title='Zweite Taste']) {
+  border-color: transparent;
+  color: var(--dim);
+}
+.slot.open {
+  border-color: var(--warm);
+  color: var(--warm);
+  animation: wait 1s infinite alternate;
+}
+@keyframes wait {
+  to {
+    box-shadow: 0 0 16px #ff8a3c90;
+  }
+}
+.board {
+  display: grid;
+  grid-template-columns: repeat(60, 1fr);
+  grid-auto-rows: 46px;
+  gap: 5px;
+  margin-top: 20px;
+}
+.cap {
+  min-height: 0;
+  min-width: 0;
+  padding: 5px 7px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  overflow: hidden;
+  border: 1px solid rgb(var(--i) / 0.14);
+  border-radius: 7px;
+  background: linear-gradient(rgb(var(--i) / 0.04), rgb(var(--i) / 0.01));
+  color: var(--dim);
+  line-height: 1.1;
+  transition:
+    border-color 0.15s,
+    background 0.15s,
+    box-shadow 0.15s;
+}
+.cap b {
+  font-weight: 400;
+  font-size: 13px;
+}
+.cap small {
+  font-size: 10.5px;
+  color: inherit;
+}
+.cap.bound {
+  color: var(--gold);
+  border-color: #ffb76580;
+  background: linear-gradient(#ffb7651f, #ffb7650a);
+}
+.cap.no {
+  opacity: 0.4;
+}
+.waiting .cap:not(.no):hover,
+.cap.lit {
+  border-color: var(--knob);
+  box-shadow: 0 0 18px #ff8a3c59;
+  color: var(--ink);
+}
+.cap.down,
+.cap.new {
+  background: linear-gradient(#ff8a3c, #e65a14);
+  border-color: var(--knob);
+  color: #190b03;
+  box-shadow: 0 0 26px #ff8a3c90;
+}
+
+#gear {
+  width: 36px;
+  padding: 0;
+  flex: none;
+}
+#gear svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+  margin: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+#gear circle:last-child {
+  fill: currentColor;
+  stroke: none;
+  transform-origin: 10px 10px;
+  transition: rotate 0.6s;
+}
+#gear:hover circle:last-child {
+  rotate: 140deg;
+}
+.setting #go,
+.setting #bar,
+.setting #help,
+.setting #card,
+.setting #menu {
+  opacity: 0;
+  pointer-events: none;
+}
+#go,
+#bar,
+#card,
+#menu {
+  transition: opacity 0.25s;
+}
+@media (max-width: 1180px) {
+  .actions {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-height: 800px) {
+  #settings header {
+    min-height: 84px;
+  }
+  #settings.wide header {
+    min-height: 72px;
+  }
+  #settings canvas {
+    width: 96px;
+    height: 96px;
+  }
+  #settings h1 {
+    font-size: 36px;
+  }
+  .board {
+    grid-auto-rows: 40px;
+    gap: 4px;
+    margin-top: 12px;
+  }
+  .action .name {
+    min-height: 33px;
+  }
+  #settings .rows {
+    margin: 6px 0 10px;
+  }
+}
+
+/* Narrow windows: the orbit becomes a horizontal row of stations above the controls. */
+@media (max-width: 860px) {
+  #settings::before {
+    background: linear-gradient(rgb(var(--b) / 0.3), rgb(var(--b) / 0.9) 30%, rgb(var(--b) / 0.96));
+  }
+  #settings nav {
+    left: 0;
+    right: 0;
+    width: auto;
+    height: 58px;
+    top: calc(24vh + env(safe-area-inset-top));
+    translate: none;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 12px;
+    background: linear-gradient(rgb(var(--i) / 0.24), rgb(var(--i) / 0.24)) 0 15px / 100% 1px
+      no-repeat;
+  }
+  #settings nav > i {
+    display: none;
+  }
+  #settings nav button {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    flex: 1 0 auto;
+    height: 58px;
+    padding: 30px 14px 0;
+    font-size: 14px;
+    justify-content: center;
+    opacity: 1 !important;
+  }
+  #settings nav button i,
+  #settings nav [aria-selected='true'] i {
+    left: 50%;
+    translate: -50%;
+    top: 8px;
+  }
+  #settings nav [aria-selected='true'] i {
+    top: 2px;
+  }
+  #settings nav [aria-selected='true'] span {
+    visibility: visible;
+  }
+  #settings .page,
+  #settings.wide .page {
+    left: 0;
+    right: 0;
+    width: auto;
+    top: calc(24vh + 66px + env(safe-area-inset-top));
+    bottom: 0;
+    max-height: none;
+    translate: none;
+    padding: 0 18px calc(14px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+  }
+  #settings.sheeted .page {
+    width: auto;
+  }
+  #settings.sheeted header {
+    min-height: 0;
+  }
+  #settings .program.figure {
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 8px 14px;
+  }
+  #settings .program.figure > canvas {
+    width: 120px !important;
+    height: auto !important;
+  }
+  #settings header {
+    min-height: 0;
+    flex: none;
+  }
+  #settings h1 {
+    display: none;
+  }
+  #settings canvas {
+    width: 78px;
+    height: 78px;
+    margin: -4px 0;
+  }
+  #settings .rows {
+    flex: 1;
+    align-content: start;
+  }
+  #settings footer button {
+    flex: 1;
+    min-height: 46px;
+  }
+  .board {
+    display: none;
+  }
+}
+@media (pointer: coarse) {
+  #gear {
+    width: 44px;
+    flex: none !important;
+  }
+  .range input {
+    height: 44px;
+    background-position:
+      calc(9px + (100% - 18px) * var(--first)) 29px,
+      0 21px,
+      9px 29px;
+  }
+}
+#avatar-colors {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 10px;
+}
+#avatar-colors button {
+  flex: none;
+  width: 28px;
+  min-width: 28px;
+  min-height: 28px;
+}
+#avatar-colors input {
+  flex: none;
+  width: 36px;
+  min-height: 30px;
+  padding: 0;
+}
+body:not(.ring) #figure {
+  display: none;
+} /* The bar of narrow windows is full; the card of the own node holds this there. */
+
+.updates > * + * {
+  margin-top: 0.7rem;
+}
+.updates label {
+  display: block;
+}
+/* The two switches below the figure show whether they are on. */
+.figure .line[aria-pressed='true'] {
+  border-color: #ffb76580;
+  background: radial-gradient(ellipse 75% 70% at 50% 45%, #ff8a3c33, transparent);
+}

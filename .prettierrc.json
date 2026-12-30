@@ -1,0 +1,10 @@
+{
+  "printWidth": 100,
+  "semi": false,
+  "singleQuote": true,
+  "endOfLine": "lf",
+  "overrides": [
+    { "files": "*.html", "options": { "printWidth": 120 } },
+    { "files": "*.jsonc", "options": { "trailingComma": "none" } }
+  ]
+}

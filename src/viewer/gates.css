@@ -1,0 +1,74 @@
+/* Arrival strip shown after a gate transition (gates.js). */
+#arrival {
+  position: fixed;
+  left: 50%;
+  translate: -50% 0;
+  top: calc(68px + env(safe-area-inset-top));
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: min(620px, 96vw);
+  width: max-content;
+  padding: 10px 12px;
+  border: 1px solid rgb(var(--i) / 0.15);
+  border-radius: 16px;
+  color: var(--ink);
+  background: rgb(var(--p) / 0.82);
+  backdrop-filter: blur(14px);
+}
+#arrival div {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+  padding-inline: 4px 12px;
+}
+#arrival span {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+  color: var(--cloud);
+}
+#arrival strong {
+  font-weight: 550;
+  letter-spacing: 0.01em;
+  color: var(--mark);
+}
+#arrival button {
+  white-space: normal;
+  height: auto;
+  min-height: 40px;
+  line-height: 1.2;
+}
+:is(.setting, .inside, .designing, .riding, .starting) #arrival,
+body:has(#hints:not([hidden]), #menu:not([hidden]), #talk:not([hidden])) #arrival {
+  display: none;
+}
+body:has(#arrival:not([hidden])) #crowd {
+  display: none;
+}
+@media (max-width: 999px) {
+  #arrival {
+    max-width: calc(100vw - 20px);
+    padding: 9px 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  #arrival div {
+    grid-column: 1/3;
+    margin-inline-end: 38px;
+  }
+  #arrival button {
+    min-height: 42px;
+  }
+  body:has(#card:not([hidden])) #arrival span {
+    display: none;
+  }
+}
+@media (max-height: 500px) {
+  #arrival span {
+    display: none;
+  }
+  #arrival {
+    display: flex;
+  }
+}

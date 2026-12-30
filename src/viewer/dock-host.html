@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="de">
+  <meta charset="utf-8" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Spielbereich</title>
+  <style>
+    html,
+    body {
+      margin: 0;
+      background: #0e3146;
+      overflow: hidden;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  </style>
+  <canvas width="1120" height="800"></canvas>
+  <!-- This is part of the local program. No tenant string is ever compiled. -->
+  <script id="interpreter" type="text/plain">
+    'use strict'
+    let game,at,left,score
+    self.onmessage=({data})=>{
+      if(!game && data.type==='start') game=data.game
+      else if(!game || data.type!=='key') return
+      const key=data.key
+      if(data.type==='start'||key==='reset') {
+        at=game.start
+        score=0
+        left=game.moves
+      } else if(left && score<game.gates.length) {
+        const next=at+({up:-7,down:7,left:-1,right:1})[key]
+        if(game.edges.some(([a,b])=>a===at && b===next || a===next && b===at)) {
+          at=next
+          left--
+          if(game.gates[score]===at) score++
+        }
+      }
+      self.postMessage({serial:data.serial,at,left,score})
+    }
+  </script>
+  <script>
+    'use strict'
+    const ctx = document.querySelector('canvas').getContext('2d')
+    const x = (i) => (i % 7) * 160 + 80,
+      y = (i) => Math.floor(i / 7) * 146 + 110
+    let player, game, latest, started, from, tick
+    function line(x1, y1, x2, y2, stroke, w = 2) {
+      ctx.beginPath()
+      ctx.moveTo(x1, y1)
+      ctx.lineTo(x2, y2)
+      ctx.strokeStyle = stroke
+      ctx.lineWidth = w
+      ctx.stroke()
+    }
+    function oval(x, y, r, fill, border, w = 2) {
+      ctx.beginPath()
+      ctx.arc(x, y, r, 0, Math.PI * 2)
+      if (fill) {
+        ctx.fillStyle = fill
+        ctx.fill()
+      }
+      if (border) {
+        ctx.strokeStyle = border
+        ctx.lineWidth = w
+        ctx.stroke()
+      }
+    }
+    function poly(points, fill) {
+      ctx.beginPath()
+      for (const [a, b] of points) ctx.lineTo(a, b)
+      ctx.closePath()
+      ctx.fillStyle = fill
+      ctx.fill()
+    }
+    function symbol(px, py) {
+      const ink = player.colour ?? '#9aecff',
+        form = player.figure
+      ctx.save()
+      ctx.translate(px, py)
+      oval(0, 0, 44, '#122e41', '#d9faff', 3)
+      if (form === 'ring') oval(0, 0, 23, null, ink, 10)
+      else if (form === 'sphere') {
+        const light = ctx.createRadialGradient(-12, -16, 1, 1, 1, 31)
+        light.addColorStop(0, '#ffffff')
+        light.addColorStop(0.58, ink)
+        light.addColorStop(1, '#25628a')
+        oval(0, 0, 28, light)
+      } else if (form === 'cube' || form === 'pillar') {
+        const w = form === 'cube' ? 24 : 13,
+          h = form === 'cube' ? 16 : 24
+        poly(
+          [
+            [-w, -h],
+            [0, -h - 10],
+            [w, -h],
+            [0, -h + 10],
+          ],
+          '#dafbff',
+        )
+        poly(
+          [
+            [-w, -h],
+            [0, -h + 10],
+            [0, h + 10],
+            [-w, h],
+          ],
+          ink,
+        )
+        poly(
+          [
+            [0, h + 10],
+            [0, -h + 10],
+            [w, -h],
+            [w, h],
+          ],
+          '#3082a7',
+        )
+      } else if (form === 'wave') {
+        for (let d = -14; d <= 14; d += 14) {
+          ctx.beginPath()
+          for (let a = -27; a <= 27; a++) ctx.lineTo(a, d + Math.cos(a / 10) * 8)
+          ctx.strokeStyle = ink
+          ctx.lineWidth = 5
+          ctx.stroke()
+        }
+      } else if (form === 'light' || form === 'crystal') {
+        const tail = form === 'light' ? 9 : 0
+        poly(
+          [
+            [tail, -35],
+            [-26, 0],
+            [0, 34],
+            [-4, 1],
+          ],
+          ink,
+        )
+        poly(
+          [
+            [tail, -35],
+            [26, 0],
+            [-4, 1],
+          ],
+          '#eafdff',
+        )
+        poly(
+          [
+            [-4, 1],
+            [26, 0],
+            [0, 34],
+          ],
+          '#3082a7',
+        )
+        if (tail) line(-15, -9, -28, 20, '#dafbff', 3)
+      } else oval(0, 0, 17, ink)
+      ctx.restore()
+    }
+    function draw(now) {
+      const { at, score } = latest
+      const u = Math.min(1, Math.max(0, (now - started) / 170)),
+        s = u * u * (3 - 2 * u)
+      const sky = ctx.createLinearGradient(0, 0, 1120, 0)
+      ;['#0d2f49', '#194e6d', '#266b87', '#194e6d', '#0d2f49'].forEach((v, i) => sky.addColorStop(i / 4, v))
+      ctx.fillStyle = sky
+      ctx.fillRect(0, 0, 1120, 800)
+      for (let i = 0; i < 35; i++) {
+        oval(x(i), y(i), 4, '#a4e7ff55')
+        line(x(i) - 10, y(i) + 14, x(i) + 10, y(i) + 14, '#b7eeff24')
+      }
+      for (const [a, b] of game.edges) {
+        line(x(a), y(a), x(b), y(b), '#6ddcff29', 22)
+        line(x(a), y(a), x(b), y(b), '#8edbff', 4)
+      }
+      for (const a of new Set(game.edges.flat())) oval(x(a), y(a), 10, '#225473', '#bcf4ff', 3)
+      ctx.textAlign = 'center'
+      ctx.textBaseline = 'middle'
+      ctx.font = '600 35px system-ui'
+      game.gates.forEach((g, i) => {
+        const done = i < score,
+          active = i === score
+        if (active) oval(x(g), y(g), 44, null, '#c8f6ff', 3)
+        oval(x(g), y(g), 33, done ? '#80dfff' : active ? '#eaffff' : '#18394f', '#d3fcff', 3)
+        ctx.fillStyle = done || active ? '#123e58' : '#c3f4ff'
+        ctx.fillText(done ? '✓' : String(i + 1), x(g), y(g))
+      })
+      symbol(x(from) + (x(at) - x(from)) * s, y(from) + (y(at) - y(from)) * s)
+      if (player.name) {
+        ctx.fillStyle = '#ddf7ff'
+        ctx.font = '500 27px system-ui'
+        ctx.fillText(player.name, 560, 764, 950)
+      }
+      if (u < 1) tick = requestAnimationFrame(draw)
+    }
+    function attach(e) {
+      if (
+        e.source !== parent ||
+        parent === window ||
+        e.data?.v !== 1 ||
+        e.data?.type !== 'hello' ||
+        typeof e.data.id !== 'string' ||
+        e.data.id.length !== 36 ||
+        e.ports.length !== 1
+      )
+        return
+      removeEventListener('message', attach)
+      const id = e.data.id,
+        port = e.ports[0]
+      const url = URL.createObjectURL(
+        new Blob([document.getElementById('interpreter').textContent], { type: 'text/javascript' }),
+      )
+      const worker = new Worker(url)
+      const stop = () => {
+        worker.terminate()
+        port.close()
+        URL.revokeObjectURL(url)
+      }
+      worker.onerror = () => {
+        port.postMessage({ type: 'error', v: 1, id })
+        stop()
+      }
+      addEventListener('pagehide', stop, { once: true })
+      let expected = 0
+      port.onmessage = ({ data: m }) => {
+        if (m.id !== id || m.serial !== expected++) return stop()
+        if (!game && m.type === 'start') {
+          game = m.game
+          player = m.player
+          worker.postMessage({ type: 'start', serial: 0, game })
+        } else if (game && m.type === 'key' && ['left', 'right', 'up', 'down', 'reset'].includes(m.key)) {
+          worker.postMessage({ type: 'key', serial: m.serial, key: m.key })
+        } else stop()
+      }
+      worker.onmessage = ({ data }) => {
+        from = latest?.at ?? data.at
+        latest = data
+        started = performance.now()
+        const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches
+        if (quiet || from === data.at || (from % 7 !== data.at % 7 && Math.floor(from / 7) !== Math.floor(data.at / 7)))
+          started -= 200
+        cancelAnimationFrame(tick)
+        draw(performance.now())
+        port.postMessage({ type: 'state', v: 1, id, ...data })
+      }
+      port.postMessage({ type: 'ready', v: 1, id })
+    }
+    addEventListener('message', attach)
+  </script>
+</html>

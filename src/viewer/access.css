@@ -1,0 +1,467 @@
+/* Readable text on the brightest parts of the city. Compact controls wrap before they overlap. */
+:root {
+  --soft: rgb(var(--i) / 0.86);
+  --panel: rgb(var(--p) / 0.97);
+}
+body {
+  font-family: var(--ui-face, system-ui, sans-serif);
+}
+[data-language] {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin-block: 4px;
+  font-size: 16px;
+}
+#first {
+  grid-template-columns: minmax(0, 1fr);
+}
+#first button,
+.program button {
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#studio .choice button {
+  padding-inline: 8px;
+  white-space: normal;
+}
+#studio .tabs,
+#studio .preview,
+.pick {
+  flex-wrap: wrap;
+}
+:is(#address, #point, #source pre, .program pre, textarea.code) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+[dir='rtl'] #back svg {
+  transform: scaleX(-1);
+}
+[dir='rtl'] #settings nav {
+  direction: rtl;
+}
+[dir='rtl'] #settings .board {
+  direction: ltr;
+}
+[dir='rtl'] #studio header,
+[dir='rtl'] #settings .page,
+[dir='rtl'] .program {
+  text-align: start;
+}
+@media (min-width: 861px) {
+  [dir='rtl'] #first {
+    right: auto;
+    left: max(24px, calc(50vw - 560px));
+  }
+  [dir='rtl'] #card {
+    left: auto;
+    right: 14px;
+  }
+  [dir='rtl'] #studio {
+    right: auto;
+    left: 12px;
+  }
+  [dir='rtl'] #settings nav {
+    left: auto;
+    right: var(--cx);
+    transform: scaleX(-1);
+    direction: ltr;
+  }
+  [dir='rtl'] #settings nav button span {
+    transform: scaleX(-1);
+  }
+  [dir='rtl'] #settings .page {
+    left: auto;
+    right: calc(var(--cx) + var(--R) + 116px);
+  }
+  [dir='rtl'] .designing :is(#go, #bar, #help) {
+    left: calc((100vw + 370px) / 2);
+  }
+}
+@media (max-width: 860px) {
+  #bar button {
+    padding-inline: 4px;
+    min-height: 44px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  #bar {
+    gap: 2px;
+  }
+  #bar #gear {
+    min-width: 40px;
+  }
+  .program select {
+    max-width: 100%;
+  }
+}
+:focus-visible,
+#go > input:focus-visible {
+  outline: 2px solid var(--mark) !important;
+  outline-offset: -2px;
+}
+#go > input {
+  min-width: 0;
+  font-size: 16px;
+}
+#first,
+#menu,
+#hints {
+  overflow: auto;
+  max-height: calc(100dvh - 86px - env(safe-area-inset-bottom));
+}
+#first {
+  max-height: calc(100dvh - 18px);
+}
+#directory,
+.program {
+  word-break: normal;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  color: var(--ink);
+}
+.program {
+  padding: 16px;
+  background: rgb(var(--p) / 0.94);
+  border-radius: 12px;
+}
+.program > * + *,
+.program details > *,
+#directory > * + * {
+  margin-top: 10px;
+}
+.program input,
+#directory input,
+#directory select {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 6px;
+  font-size: 1rem;
+}
+.program summary {
+  padding-block: 12px;
+  cursor: pointer;
+  color: var(--ink);
+}
+.program pre {
+  white-space: pre-wrap;
+  max-height: 30vh;
+  overflow: auto;
+  font-size: 0.9rem;
+}
+.program button,
+#directory button {
+  margin-inline-end: 6px;
+  min-height: 44px;
+  white-space: normal;
+}
+#shutdown {
+  color: var(--note);
+}
+.point {
+  border-block: 1px solid var(--faint);
+  padding-block: 8px;
+}
+.point bdi {
+  display: block;
+  margin-block: 6px;
+  direction: ltr;
+}
+#settings .rows {
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+#settings footer {
+  position: sticky;
+  bottom: 0;
+  padding-block: 6px;
+  background: rgb(var(--p) / 0.94);
+}
+#settings nav button span {
+  text-shadow: 0 1px 5px rgb(var(--b));
+}
+#settings .pick,
+#orders {
+  flex-wrap: wrap;
+}
+#directory {
+  padding: 16px;
+  width: min(94vw, 460px);
+  max-height: 92dvh;
+}
+#directory header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#directory ul {
+  max-height: 44dvh;
+  overflow: auto;
+  list-style: none;
+}
+#directory li button {
+  text-align: start;
+  width: 100%;
+  margin-block: 2px;
+}
+#directory li button {
+  margin-inline: 0;
+  overflow-wrap: anywhere;
+}
+html.large,
+.large body,
+.large :is(button, input, textarea, select, p, label, summary) {
+  font-size: 17px !important;
+}
+.large #bar {
+  width: max-content;
+}
+.large #bar button {
+  padding-inline: 5px;
+}
+.large #studio .choice {
+  flex-wrap: wrap;
+}
+.large #settings .page {
+  padding-inline: 12px;
+}
+.large #card {
+  bottom: 112px;
+  max-height: calc(100dvh - 200px);
+}
+.large #bar,
+.large #studio .save {
+  flex-wrap: wrap;
+}
+#plain {
+  display: block;
+  position: absolute;
+  inset: 0;
+  max-width: 46rem;
+  margin-inline: auto;
+  overflow: auto;
+  padding: 24px;
+}
+#plain p {
+  padding-block: 12px;
+  overflow-wrap: anywhere;
+}
+dialog::backdrop {
+  background: #030811b8;
+}
+#bar {
+  max-width: calc(100vw - 16px);
+}
+#bar button {
+  white-space: normal;
+  min-width: 0;
+}
+#card {
+  overflow: auto;
+}
+#settings .page {
+  scroll-padding-bottom: 72px;
+}
+.program .switch {
+  min-height: 44px;
+}
+.question {
+  margin: auto;
+  max-width: min(92vw, 420px);
+  padding: 24px;
+}
+.question .main {
+  width: 100%;
+}
+.question .line {
+  width: 100%;
+  margin-inline: 0;
+}
+#studio .colors {
+  flex-wrap: wrap;
+}
+#studio .colors button {
+  min-height: 0;
+  min-width: 24px;
+}
+#studio .field,
+#studio .field > * {
+  min-width: 0;
+}
+#address::placeholder,
+input::placeholder {
+  color: var(--dim);
+  opacity: 1;
+}
+#card:not([hidden]) ~ #help {
+  display: none;
+}
+@media (min-width: 760px) and (max-width: 860px) {
+  #card {
+    bottom: auto !important;
+    height: auto;
+  }
+}
+#studio .body,
+#settings .page,
+#directory,
+#card {
+  overscroll-behavior: contain;
+}
+@media (min-width: 861px) {
+  #settings .page {
+    padding-inline: 14px;
+    background: rgb(var(--p) / 0.93);
+    border-radius: 14px;
+  }
+  #settings nav button {
+    color: var(--ink);
+  }
+}
+@media (max-width: 860px) {
+  #settings .rows {
+    overflow: auto;
+    min-height: 0;
+  }
+  #settings footer {
+    flex-shrink: 0;
+  }
+  #settings nav {
+    top: calc(12dvh + env(safe-area-inset-top));
+  }
+  #settings .page,
+  #settings.wide .page {
+    top: calc(12dvh + 62px + env(safe-area-inset-top));
+  }
+  #settings::before {
+    background: linear-gradient(rgb(var(--b) / 0.33), rgb(var(--b) / 0.97) 14%);
+  }
+  #bar button {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+  #hints button,
+  #bar button,
+  #studio button,
+  #menu button,
+  #card button {
+    min-height: 44px;
+  }
+  #go button {
+    min-height: 38px;
+    padding-inline: 9px;
+  }
+  #go {
+    height: 48px;
+  }
+  #studio {
+    max-height: calc(100dvh - 12px);
+  }
+  #card {
+    max-height: min(40dvh, calc(100dvh - 158px));
+    bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+  #studio header,
+  #studio .preview,
+  #studio .save {
+    flex-wrap: wrap;
+  }
+  #studio input,
+  #studio textarea,
+  #studio select {
+    font-size: 16px;
+  }
+  .designing #go,
+  .designing #bar,
+  .designing #help {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* Settlement prompt at the screen edge. */
+#settle {
+  position: fixed;
+  right: calc(18px + env(safe-area-inset-right));
+  bottom: calc(96px + env(safe-area-inset-bottom));
+  padding: 0 18px;
+  min-height: 44px;
+  color: var(--ink);
+  animation: settle 1.6s ease-out;
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+.starting #settle,
+.designing #settle,
+.setting #settle,
+.riding #settle {
+  display: none;
+}
+@media (max-width: 1240px) {
+  #settle {
+    right: 8px;
+    bottom: calc(166px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Keeps the six touch sections visible and the card actions reachable. */
+@media (max-width: 520px) and (pointer: coarse) and (min-height: 640px) {
+  #settings nav {
+    top: calc(6dvh + env(safe-area-inset-top));
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    height: 104px;
+    gap: 4px;
+    padding: 2px 10px;
+    background: none;
+  }
+  #settings nav button {
+    height: 48px;
+    min-width: 0;
+    width: 100%;
+    padding: 2px 4px;
+    background: var(--deep);
+    border: 1px solid var(--faint);
+    border-radius: var(--r);
+    font-size: 14px;
+    white-space: normal;
+  }
+  #settings nav button span {
+    overflow-wrap: anywhere;
+    line-height: 1.15;
+  }
+  #settings nav button i {
+    display: none;
+  }
+  #settings nav [aria-selected='true'] {
+    border-color: var(--mark);
+    background: var(--on);
+  }
+  #settings .page,
+  #settings.wide .page {
+    top: calc(6dvh + 112px + env(safe-area-inset-top));
+  }
+  #card {
+    max-height: min(48dvh, calc(100dvh - 200px));
+  }
+  #card > footer {
+    position: sticky;
+    bottom: -14px;
+    background: rgb(var(--p));
+    padding-block: 6px;
+    margin-block: 2px -6px;
+  }
+}

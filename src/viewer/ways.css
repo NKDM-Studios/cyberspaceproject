@@ -1,0 +1,265 @@
+/* Room exits (ways.js): upright native buttons above two foreshortened light tracks. */
+#ways {
+  position: fixed;
+  left: 50%;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  translate: -50% 0;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: clamp(12px, 4vw, 86px);
+  width: min(94vw, 630px);
+  pointer-events: none;
+  z-index: 2;
+}
+#ways[hidden],
+.designing #ways,
+.riding #ways,
+.starting #ways,
+.setting #ways {
+  display: none;
+}
+.inside #help {
+  display: none;
+}
+.inside #card {
+  top: calc(72px + env(safe-area-inset-top));
+  left: 18px;
+  translate: none;
+  max-height: min(22dvh, 200px);
+}
+.inside #card:focus-within {
+  max-height: 53dvh;
+}
+.way {
+  pointer-events: auto;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  flex: 0 1 232px;
+  min-width: 0;
+  height: auto;
+  min-height: 84px;
+  padding: 0 5px 9px;
+  color: #edf9ff;
+  background: none;
+  text-align: center;
+  line-height: 1.16;
+  white-space: normal;
+  text-shadow:
+    0 1px 3px #041224,
+    0 0 10px #041224;
+}
+.way::before {
+  content: '';
+  position: absolute;
+  inset: 24% 0 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, #13324535, #071726e8 52%, #08182791),
+    radial-gradient(ellipse at top, #68c7ea55, transparent 70%);
+  clip-path: polygon(10% 0, 90% 0, 100% 100%, 0 100%);
+  border-block: 1px solid #85def37a;
+}
+.way svg {
+  width: 83px;
+  height: 48px;
+  color: #94e4fb;
+  margin: 0 auto 2px;
+  transform: perspective(240px) rotateX(38deg);
+}
+.way path {
+  fill: #5bb7d987;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 5px #76dafa8c);
+}
+.way b {
+  font-weight: 600;
+  font-size: clamp(15px, 1.3vw, 19px);
+  max-width: 94%;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.way small {
+  font-size: clamp(12px, 1.1vw, 16px);
+  color: #d5edf7;
+  margin-top: 3px;
+  max-width: 96%;
+  overflow-wrap: anywhere;
+}
+.way:hover {
+  background: none;
+}
+.way:is(:hover, :focus-visible) path {
+  fill: #ddf8ff;
+}
+.way:focus-visible {
+  outline: 2px solid #effcff;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .way svg {
+    transition: translate 0.18s ease-out;
+  }
+  .way.web:is(:hover, :focus-visible) svg {
+    translate: 0 -4px;
+  }
+  .way.out:is(:hover, :focus-visible) svg {
+    translate: -5px 0;
+  }
+}
+@media (min-width: 761px) and (max-width: 1160px) {
+  .inside #card {
+    width: 224px;
+  }
+}
+@media (max-width: 760px) {
+  .inside #card {
+    top: calc(69px + env(safe-area-inset-top));
+    bottom: auto;
+    left: 8px;
+    right: 8px;
+    translate: none;
+    width: auto;
+    max-height: 16dvh;
+    padding: 8px 12px;
+  }
+  .inside #card h2 {
+    font-size: 16px;
+  }
+  .inside #card:not(:focus-within) footer {
+    margin-top: 5px;
+  }
+  .inside #card:focus-within {
+    max-height: 43dvh;
+  }
+}
+@media (max-width: 860px), (max-height: 530px) {
+  #ways {
+    bottom: calc(72px + env(safe-area-inset-bottom));
+    gap: 7px;
+  }
+  .way svg {
+    height: 35px;
+  }
+  .way b {
+    font-size: 15px;
+  }
+}
+@media (max-width: 759px) and (min-height: 570px) {
+  body.inside:has(#card:not([hidden])) #holo-button {
+    bottom: calc(186px + env(safe-area-inset-bottom));
+  }
+}
+@media (max-height: 480px) {
+  .inside #card {
+    max-height: 25dvh;
+    width: 32vw;
+  }
+  #ways {
+    bottom: 8px;
+    max-width: 65vw;
+  }
+  .way {
+    min-height: 44px;
+  }
+  .way svg {
+    height: 23px;
+  }
+}
+
+.web-pane {
+  width: min(96vw, 1700px);
+  height: 94dvh;
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  color: var(--ink);
+}
+.web-pane[open] {
+  display: flex;
+  flex-direction: column;
+}
+.web-pane::backdrop {
+  background: #000a;
+}
+.web-pane header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 16px;
+}
+.web-pane header b {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 15px;
+}
+.web-pane header a {
+  display: grid;
+  place-items: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid rgb(var(--i) / 0.19);
+  border-radius: 7px;
+  color: inherit;
+  text-decoration: none;
+}
+.web-pane iframe {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: #fff;
+}
+.web-pane {
+  border: 1px solid rgb(var(--i) / 0.3);
+  box-shadow: 0 10px 56px #01081782;
+}
+.web-pane .main {
+  background: #f4ead6;
+  color: #102031;
+}
+.web-pane header {
+  min-height: 46px;
+}
+.web-pane header b {
+  min-width: 0;
+  white-space: nowrap;
+}
+.web-pane.projected {
+  transform-origin: 1px 47px;
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  max-width: none;
+  max-height: none;
+}
+.web-pane.projected::backdrop {
+  background: #030d1612;
+}
+.web-pane.projected header {
+  box-sizing: border-box;
+  height: 46px;
+  min-height: 46px;
+  padding: 4px 8px;
+}
+.web-pane.projected iframe {
+  min-height: 0;
+}
+@media (max-width: 600px) {
+  .web-pane header {
+    flex-wrap: wrap;
+  }
+  .web-pane header b {
+    flex-basis: 100%;
+  }
+}

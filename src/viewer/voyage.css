@@ -1,0 +1,137 @@
+/* Panel for the optional flight suggestions (voyage.js). */
+#voyage {
+  position: fixed;
+  top: calc(68px + env(safe-area-inset-top));
+  left: 50%;
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  width: min(390px, calc(100vw - 20px));
+  pointer-events: none;
+  text-align: center;
+  color: var(--ink);
+}
+#voyage p {
+  margin: 0;
+  max-width: 100%;
+  padding: 2px 9px;
+  font-size: 13px;
+  line-height: 1.42;
+  font-weight: 500;
+  text-shadow: var(--halo);
+  background: var(--plate, rgb(var(--p) / 0.68));
+  border-radius: 8px;
+}
+#voyage p::before {
+  content: '✦';
+  color: var(--gold);
+  margin-inline-end: 7px;
+}
+#voyage div {
+  display: flex;
+  align-items: center;
+  pointer-events: auto;
+  max-width: 100%;
+  border-radius: 24px;
+  border: 1px solid rgb(var(--i) / 0.15);
+  background: rgb(var(--p) / 0.85);
+  backdrop-filter: blur(16px);
+  padding: 2px;
+  box-shadow: 0 6px 18px var(--shade);
+}
+#voyage button {
+  min-width: 36px;
+  min-height: 36px;
+  background: none;
+  border: 0;
+  border-radius: 20px;
+  font-size: 21px;
+  line-height: 1;
+  color: var(--soft);
+}
+#voyage button:enabled:hover {
+  background: var(--on);
+  color: var(--ink);
+}
+#voyage button:disabled {
+  opacity: 0.67;
+  cursor: default;
+}
+#voyage #voyage-go {
+  min-width: 0;
+  padding: 7px 10px;
+  font-size: 14px;
+  line-height: 1.25;
+  color: var(--mark);
+  font-weight: 600;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#voyage-go::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--mark);
+  border-radius: 100% 0;
+  rotate: 2deg;
+  margin-inline-end: 9px;
+}
+#voyage div button:last-child {
+  font-size: 17px;
+}
+#voyage-toggle[aria-pressed='true']::before {
+  content: '✓';
+  margin-inline-end: 7px;
+}
+[dir='rtl'] #voyage button:is(:first-child, :nth-child(3)) {
+  transform: scaleX(-1);
+}
+body:is(.inside, .riding, .designing, .starting, .setting):has(#voyage) #voyage,
+body:has(
+    #holo-button[aria-expanded='true'],
+    #hints:not([hidden]),
+    #talk:not([hidden]),
+    #menu:not([hidden]),
+    #score:not([hidden]),
+    #work:not([hidden]),
+    #source[open]
+  )
+  #voyage,
+body:has(#voyage:not([hidden], .samples)) #crowd {
+  display: none;
+}
+@media (max-width: 999px) {
+  #voyage {
+    top: calc(62px + env(safe-area-inset-top));
+  }
+  #voyage.samples {
+    top: calc(104px + env(safe-area-inset-top));
+  }
+  #voyage button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  #voyage div {
+    width: 100%;
+  }
+  #voyage:not(.samples) div {
+    width: calc(100% - 60px);
+    margin-inline-end: 60px;
+  }
+  #voyage #voyage-go {
+    flex: 1;
+  }
+  #voyage p {
+    max-width: calc(100% - 90px);
+  }
+  #voyage:not(.samples) p {
+    margin-inline-end: 60px;
+  }
+}
+@media (max-height: 530px) {
+  #voyage p {
+    display: none;
+  }
+}
