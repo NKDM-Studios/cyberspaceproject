@@ -1,6 +1,8 @@
 # Cyberspace Project
 
-![Start page of cyberspaceproject.org](docs/homepage.webp)
+[![Start page of cyberspaceproject.org](docs/homepage.webp)](https://cyberspaceproject.org)
+
+**Website: [cyberspaceproject.org](https://cyberspaceproject.org)**
 
 An open network of places in 3D. Every computer can host its own node. Early test version 0.7.0.
 
